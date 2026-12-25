@@ -14,19 +14,19 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f2f2f0,#0c0d0f);--card:light-dark(#fff,#17181b);--fill:light-dark(#f0f0ee,#222328);--ink:light-dark(#141518,#f2f2f0);--mute:light-dark(#76787f,#8d9098);
---line:light-dark(#e6e6e3,#26272c);--acc:#e0442b;--acc2:light-dark(#fdebe7,#3a1c17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f2f2f0;--card:#fff;--fill:#efefec;--ink:#141518;--mute:#74767d;--line:#e4e4e0;--acc:#e0442b;--acc2:#fdebe7;--shadow:0 1px 2px rgba(20,21,24,.05),0 4px 14px rgba(20,21,24,.04);
+--ft:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0d0f;--card:#17181b;--fill:#232429;--ink:#f2f2f0;--mute:#8f929a;--line:#27282d;--acc2:#3a1c17;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0d0f;--card:#17181b;--fill:#232429;--ink:#f2f2f0;--mute:#8f929a;--line:#27282d;--acc2:#3a1c17;--shadow:none}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button{-webkit-user-select:none;user-select:none}
 *{box-sizing:border-box;min-width:0}
 .scroll{overflow-x:auto}
-body{margin:0;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
-h1,h2,h3,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+body{margin:0;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg);color:var(--ink);font:16px/1.45 var(--ft);overflow-x:clip;padding-bottom:100px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+h1,h2,h3,.num{font-family:var(--fd);letter-spacing:-.02em}
 h1{font-size:36px;line-height:1.05;margin:0;font-weight:800}
-h2{font-size:15px;margin:30px 0 10px;font-weight:600;color:var(--mute);letter-spacing:0;font-family:Inter,sans-serif}
+h2{font-size:15px;margin:30px 0 10px;font-weight:600;color:var(--mute);letter-spacing:0;font-family:var(--ft)}
 h3{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;background:var(--fill);color:var(--ink)}
@@ -43,33 +43,33 @@ label{font-size:13px;color:var(--mute);font-weight:500;display:block;margin:14px
 .wrap{max-width:600px;margin:0 auto;padding:0 16px}
 .head{padding-top:28px;padding-bottom:6px}
 .head p{margin:4px 0 0;color:var(--mute)}
-.card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .sheet .card{background:var(--fill)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 .mute{color:var(--mute);font-size:14px}
 .lvl{display:flex;align-items:baseline;gap:10px}
-.lvl b{font:800 17px "Inter Tight",sans-serif}
+.lvl b{font:800 17px var(--fd)}
 .xp{height:4px;background:var(--fill);border-radius:2px;overflow:hidden;margin:12px 0 6px}
 .xp i{display:block;height:100%;background:var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .stats>div+div{border-left:1px solid var(--line);padding-left:14px}
-.stats b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.stats b{display:block;font:700 26px/1.1 var(--fd);letter-spacing:-.02em}
 .stats span{font-size:13px;color:var(--mute)}
 .dots{display:flex;gap:4px;margin-top:4px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--acc)}
-nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{background:none;border-radius:0;min-height:58px;font-size:11px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--ink)}
 .rlist .r{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .rlist .r:last-child{border:0;padding-bottom:2px}.rlist .r:first-child{padding-top:2px}
 .rlist .mute{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bar{position:sticky;top:env(safe-area-inset-top);z-index:4;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:env(safe-area-inset-top);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
-.bar .t{font:700 15px "Inter Tight",sans-serif}
-.title-in{background:transparent;padding:0;font:800 30px "Inter Tight",sans-serif;letter-spacing:-.02em;min-height:48px;border-radius:0}
+.bar .t{font:700 15px var(--fd)}
+.title-in{background:transparent;padding:0;font:800 30px var(--fd);letter-spacing:-.02em;min-height:48px;border-radius:0}
 .sets{width:100%;border-collapse:collapse;margin-top:10px}
 .sets th{font-size:12px;color:var(--mute);font-weight:500;text-align:center;padding:0 4px 4px}
 .sets td{padding:3px;text-align:center}
@@ -82,7 +82,7 @@ nav button.on{color:var(--ink)}
 .chk.on{background:var(--ink);color:var(--card)}
 .x{width:36px;min-height:36px;padding:0;background:none;color:var(--mute);font-size:20px}
 .rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));background:var(--ink);color:var(--card);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:6px;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.rest b{font:700 20px "Inter Tight",sans-serif;min-width:56px}
+.rest b{font:700 20px var(--fd);min-width:56px}
 .rest button{background:rgba(127,127,127,.22);color:inherit;min-height:38px;padding:0 10px;font-size:14px}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet>div{background:var(--card);width:100%;max-width:600px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
@@ -105,17 +105,16 @@ nav button.on{color:var(--ink)}
 .hist li{padding:3px 0}
 .dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
 .dstats div{background:var(--fill);border-radius:12px;padding:12px}
-.dstats b{display:block;font:700 22px "Inter Tight",sans-serif}
+.dstats b{display:block;font:700 22px var(--fd)}
 .dstats span{font-size:12px;color:var(--mute)}
 h1.brand{display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;flex:none}
-.enter .logo{animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes drop{from{transform:translateY(-14px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
-.enter>*{animation:in .26s ease-out both}
-.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.enter .xp i{animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.enter{animation:in .14s ease-out}
+@keyframes in{from{opacity:.4}}
+.xp i{transition:width .4s ease-out}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s ease-out}
+.exn{color:var(--acc)}.exn.ok{color:var(--ink)}.exn.ok::after{content:" ✓";color:var(--acc)}
+.next{padding:18px}.nxt{font:800 28px/1.1 var(--fd);letter-spacing:-.02em;margin:2px 0 4px}
 .chk.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 tr.done td{transition:background .2s}
@@ -123,7 +122,7 @@ tr.done td{transition:background .2s}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:.4}}
 .rest{animation:rest .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes rest{from{transform:translate(-50%,20px);opacity:0}}
-.tag{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.tag.new{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
 nav button svg{transition:transform .15s}nav button:active svg{transform:scale(.88)}
 .chips{display:flex;gap:6px;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:38px;border-radius:19px;padding:0 14px;font-size:14px;font-weight:600}
@@ -240,7 +239,7 @@ let tab='today',db=null,uid=null,sync='local',needRender=false,restEnd=0,restTot
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const localDoc=id=>id==='settings'?S.settings:id==='active'?(S.active?{id:'active',kind:'active',w:S.active}:null):(S.workouts[id]||S.routines[id]||null);
 const pending={},busy={},timers={};
-function touch(id,delay=0){S.dirty[id]=1;saveLocal();clearTimeout(timers[id]);timers[id]=setTimeout(()=>{pending[id]=1;flush(id)},delay)}
+function touch(id,delay=0){bust();S.dirty[id]=1;saveLocal();clearTimeout(timers[id]);timers[id]=setTimeout(()=>{pending[id]=1;flush(id)},delay)}
 async function flush(id){
   if(!db||!uid||busy[id]||!pending[id])return;
   delete pending[id];busy[id]=1;
@@ -275,7 +274,7 @@ async function connect(){
         else{delete f.workouts[id];delete f.routines[id];if(l)(l.kind==='workout'?f.workouts:f.routines)[id]=l}
         pending[id]=1;}
       S={...S,routines:f.routines,workouts:f.workouts,settings:f.settings||S.settings,active:f.active};
-      saveLocal();setSync('cloud');
+      bust();saveLocal();setSync('cloud');
       for(const id in pending)flush(id);
       softRender();
     },()=>{clearTimeout(lt);setSync('error')});
@@ -284,12 +283,14 @@ async function connect(){
 
 /* ---------- helpers ---------- */
 const unit=()=>S.settings.unit;
-const toDisp=kg=>{const v=unit()==='lb'?kg*2.20462:kg;return Math.round(v*2)/2};
+const toDisp=kg=>unit()==='lb'?+(kg*2.20462).toFixed(1):+(+kg).toFixed(2);
 const toKg=(v,u)=>u==='lb'?v/2.20462:v;
-const e1rm=(w,r)=>r>0?w*(1+r/30):0;
+const e1rm=(w,r)=>r>0?(r===1?w:w*(1+Math.min(r,12)/30)):0;
 const fmtN=n=>Math.round(n).toLocaleString();
 const allEx=()=>[...LIB,...S.settings.custom.map(c=>[c.name,c.group||'Custom','Custom'])];
-const sortedW=()=>Object.values(S.workouts).sort((a,b)=>b.start-a.start);
+let _sw=null,_swRef=null,_swN=-1;
+const sortedW=()=>{const n=Object.keys(S.workouts).length;if(_swRef!==S.workouts||_swN!==n||!_sw){_sw=Object.values(S.workouts).sort((a,b)=>b.start-a.start);_swRef=S.workouts;_swN=n}return _sw};
+const bust=()=>{_sw=null};
 const dur=ms=>{const m=Math.round(ms/60000);return m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`};
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -308,9 +309,9 @@ function bestE1(ex,before=Infinity){let b=0;for(const w of Object.values(S.worko
 
 /* ---------- rendering ---------- */
 function softRender(){const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){needRender=true;return}render()}
-let lastTab='',popId='';
+let lastTab='',popId='',booted=false;
 function render(){
-  needRender=false;const enter=lastTab!==tab+(S.active?'*':'');lastTab=tab+(S.active?'*':'');
+  needRender=false;const enter=booted&&lastTab!==tab+(S.active?'*':'');lastTab=tab+(S.active?'*':'');booted=true;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   const app=$('#app');app.innerHTML=tab==='today'?(S.active?vActive():vToday()):tab==='routines'?vRoutines():tab==='history'?vHistory():vStats();
   app.className=enter?'enter':'';if(popId){const x=document.getElementById(popId);if(x)x.classList.add('pop');popId=''}
@@ -323,24 +324,28 @@ function hero(title,sub){
   <div class="stats"><div><b>${streak()}</b><span>week streak</span></div><div><b>${wk}<span style="font-size:16px;color:var(--mute)">/${g}</span></b><span>this week</span><div class="dots">${Array.from({length:g},(_,i)=>`<i class="${i<wk?'on':''}"></i>`).join('')}</div></div><div><b>${Object.keys(S.workouts).length}</b><span>workouts</span></div></div>
   </div></div>`}
 const LOGO=`<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30C6 15 18 6 32 6s26 9 26 24c-4-5-9-5-13 0-4-5-9-5-13 0-4-5-9-5-13 0-4-5-9-5-13 0z" fill="var(--acc)"/><path d="M6.5 30 30 48M19 30l11 18M45 30 34 48M57.5 30 34 48" stroke="var(--mute)" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="21" y="49" width="22" height="3" rx="1.5" fill="var(--ink)"/><rect x="17" y="44" width="5" height="13" rx="2" fill="var(--ink)"/><rect x="42" y="44" width="5" height="13" rx="2" fill="var(--ink)"/></svg>`;
+const rOrd=r=>r.o!=null?r.o:({push:0,pull:1,legs:2}[String(r.name).toLowerCase()]??50);
+const routinesSorted=()=>Object.values(S.routines).sort((a,b)=>rOrd(a)-rOrd(b)||a.name.localeCompare(b.name));
+function upNext(rs){if(!rs.length)return null;const w=sortedW().find(w=>rs.some(r=>r.id===w.rid||r.name===w.name));if(!w)return rs[0];const i=rs.findIndex(r=>r.id===w.rid||r.name===w.name);return rs[(i+1)%rs.length]}
 function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 function vToday(){
-  const rs=Object.values(S.routines).sort((a,b)=>a.name.localeCompare(b.name));
-  const last=sortedW()[0];
+  const rs=routinesSorted();
+  const last=sortedW()[0],nx=upNext(rs);
   return hero('Skydive',`${greeting()}. ${last?`Last workout: ${esc(last.name)}, ${day(last.start)}.`:'Ready for your first workout?'}`)+`<div class="wrap">
-  <button class="pri wide" data-act="startEmpty" style="min-height:52px;margin-top:6px">Start empty workout</button>
-  <h2>Routines</h2>
-  ${rs.length?`<div class="card rlist">${rs.map(r=>`<div class="r"><div class="sp"><h3>${esc(r.name)}</h3><div class="mute">${r.items.map(i=>esc(i.ex)).join(', ')}</div></div><button class="dark" data-act="startRoutine" data-id="${esc(r.id)}">Start</button></div>`).join('')}</div>`
-  :`<div class="card empty">No routines yet.<br><button data-act="starter" style="margin-top:12px">Add my Push, Pull and Legs</button></div>`}
+  ${nx?`<div class="card next"><div class="mute">Up next</div><h3 class="nxt">${esc(nx.name)}</h3><div class="mute">${nx.items.length} exercises · ${nx.items.reduce((s,i)=>s+(+i.sets||0),0)} sets</div><div class="mute" style="margin-top:6px">${nx.items.map(i=>esc(i.ex)).join(', ')}</div>
+  <button class="pri wide" data-act="startRoutine" data-id="${esc(nx.id)}" style="min-height:52px;margin-top:14px">Start ${esc(nx.name)}</button></div>`:''}
+  <h2>${nx?'Other routines':'Routines'}</h2>
+  ${rs.length?`<div class="card rlist">${rs.filter(r=>r!==nx).map(r=>`<div class="r"><div class="sp"><h3>${esc(r.name)}</h3><div class="mute">${r.items.map(i=>esc(i.ex)).join(', ')}</div></div><button class="dark" data-act="startRoutine" data-id="${esc(r.id)}">Start</button></div>`).join('')}<div class="r"><div class="sp"><h3>Empty workout</h3><div class="mute">Pick exercises as you go</div></div><button data-act="startEmpty">Start</button></div></div>`
+  :`<div class="card empty">No routines yet.<br><button data-act="starter" style="margin-top:12px">Add my Push, Pull and Legs</button></div><button class="pri wide" data-act="startEmpty" style="min-height:52px">Start empty workout</button>`}
   <p class="note" id="sync">${syncText()}</p></div>`}
 function vActive(){
-  const A=S.active,u=A.unit;
-  return `<div class="bar"><div class="wrap"><span class="t" id="elapsed">${dur(Date.now()-A.start)}</span><span class="sp"></span><button class="ghost" data-act="discard">Discard</button><button class="pri" data-act="finish">Finish</button></div></div>
+  const A=S.active,u=A.unit,tot=A.items.reduce((s,i)=>s+i.sets.length,0),dn=A.items.reduce((s,i)=>s+i.sets.filter(x=>x.done).length,0);
+  return `<div class="bar"><div class="wrap"><div><div class="t" id="elapsed">${dur(Date.now()-A.start)}</div><div class="mute" style="font-size:12px">${dn} of ${tot} sets</div></div><span class="sp"></span><button class="ghost" data-act="discard">Discard</button><button class="pri" data-act="finish">Finish</button></div><div class="prog"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>
   <div class="wrap"><div class="head" style="padding-top:18px"><input class="title-in" id="wname" data-f="name" value="${esc(A.name)}" aria-label="Workout name"></div>
   ${A.items.map((it,ei)=>{const ls=lastSets(it.ex),prev=ls&&work(ls),note=S.settings.notes[it.ex],tr=parseInt((it.sets.find(s=>s.t!=='w')||{}).tr)||0;
-    const sug=prev&&prev.length&&tr&&prev.every(s=>s.r>=tr)?toDisp(Math.max(...prev.map(s=>s.w)))+(u==='lb'?5:2.5):0;let wn=0;
+    const sug=prev&&prev.length&&tr&&prev.every(s=>s.r>=tr)?+(toDisp(Math.max(...prev.map(s=>s.w)))+(u==='lb'?5:2.5)).toFixed(2):0;let wn=0;
     return `<div class="card">
-    <div class="row"><h3 class="sp" style="color:var(--acc)">${esc(it.ex)}</h3><button class="x" data-act="exMenu" data-e="${ei}" aria-label="Exercise options">⋯</button></div>
+    <div class="row"><h3 class="sp exn${it.sets.length&&it.sets.every(s=>s.done)?' ok':''}">${esc(it.ex)}</h3><button class="x" data-act="exMenu" data-e="${ei}" aria-label="Exercise options">⋯</button></div>
     ${note?`<div class="mute" style="white-space:pre-wrap">${esc(note)}</div>`:''}
     ${sug?`<div class="mute" style="margin-top:4px"><span class="tag">Go up</span> You hit every rep last time. Try ${sug} ${u}.</div>`:''}
     <table class="sets"><thead><tr><th>Set</th><th>Previous</th><th>${u}</th><th>Reps</th><th></th></tr></thead><tbody>
@@ -353,19 +358,21 @@ function vActive(){
   <button class="wide" data-act="pickEx" data-for="active" style="margin-top:6px">Add exercise</button>
   <p class="note" id="sync">${syncText()}</p></div>`}
 function vRoutines(){
-  const rs=Object.values(S.routines).sort((a,b)=>a.name.localeCompare(b.name));
+  const rs=routinesSorted();
   return `<div class="wrap"><div class="head row"><h1 class="sp">Routines</h1><button class="link" data-act="newRoutine" style="font-size:17px">New</button></div>
   ${rs.length?`<div class="card rlist">${rs.map(r=>`<div class="r"><div class="sp"><h3>${esc(r.name)}</h3><div class="mute">${r.items.map(i=>`${esc(i.ex)} ${i.sets}×${i.reps}`).join(', ')}</div></div><button data-act="editRoutine" data-id="${esc(r.id)}">Edit</button><button class="dark" data-act="startRoutine" data-id="${esc(r.id)}">Start</button></div>`).join('')}</div>`
   :`<div class="card empty">No routines yet.<br><button data-act="starter" style="margin-top:12px">Add my Push, Pull and Legs</button></div>`}
   ${rs.length?`<button class="link" data-act="starter" style="margin-top:6px">Reset Push, Pull and Legs to my default routines</button>`:''}
   </div>`}
 function vHistory(){
-  const ws=sortedW();let mo='';
-  return `<div class="wrap"><div class="head"><h1>History</h1><p>${ws.length} workout${ws.length===1?'':'s'}</p></div>
+  const all=sortedW(),ws=all.slice(0,histN);let mo='';
+  return `<div class="wrap"><div class="head"><h1>History</h1><p>${all.length} workout${all.length===1?'':'s'}</p></div>
   ${ws.map(w=>{const m=new Date(w.start).toLocaleDateString(undefined,{month:'long',year:'numeric'});const hd=m!==mo?`<h2>${m}</h2>`:'';mo=m;return hd+`<details class="card hist"><summary><div class="row"><div class="sp"><h3>${esc(w.name)}</h3><div class="mute">${day(w.start)} · ${dur(w.end-w.start)} · ${fmtN(toDisp(w.volume))} ${unit()}</div></div>${w.prs&&w.prs.length?`<span class="tag">${w.prs.length} PR</span>`:''}</div></summary>
   <ul>${w.items.map(i=>`<li><b style="font-weight:600">${esc(i.ex)}</b>${w.prs&&w.prs.includes(i.ex)?' <span class="tag">PR</span>':''}<div class="mute">${i.sets.map(s=>`${s.t==='w'?'W ':''}${toDisp(s.w)} × ${s.r}`).join('   ·   ')}</div></li>`).join('')}</ul>
   <div class="row" style="margin-top:10px"><span class="mute sp">+${w.xp||0} XP</span><button class="ghost" data-act="delW" data-id="${esc(w.id)}">Delete</button></div></details>`}).join('')||`<div class="card empty">Finished workouts show up here.</div>`}
+  ${all.length>ws.length?`<button class="wide" data-act="more" style="margin-top:6px">Show older workouts</button>`:''}
   </div>`}
+let histN=30;
 let statEx='';
 function vStats(){
   const ws=sortedW(),now=weekStart(Date.now()),wk=[];
@@ -437,7 +444,7 @@ function startWorkout(name,items,rid){
   touch('active');tab='today';render();scrollTo(0,0)}
 function saveActive(delay=1200){touch('active',delay)}
 function finish(){
-  const A=S.active,now=Date.now(),items=[];let vol=0;
+  const A=S.active,items=[];let vol=0;const lastAt=Math.max(0,...A.items.flatMap(it=>it.sets.map(s=>s.done&&s.at||0)));const now=lastAt&&Date.now()-lastAt>30*60e3?lastAt+2*60e3:Date.now();
   for(const it of A.items){const sets=[];it.sets.forEach((s,i)=>{if(!s.done)return;const w=parseFloat(s.w),r=parseInt(s.r);if(!(r>0))return;const kg=toKg(isNaN(w)?0:w,A.unit),o={w:Math.round(kg*100)/100,r};if(s.t==='w')o.t='w';else vol+=kg*r;sets.push(o)});if(sets.length)items.push({ex:it.ex,sets})}
   if(!items.length){confirmSheet('No completed sets yet. Tick ✓ on a set to log it, or discard this workout.','Discard','doDiscard');return}
   const prs=items.filter(it=>{const b=bestE1(it.ex,A.start),ws=work(it.sets);return b>0&&ws.length&&Math.max(...ws.map(s=>e1rm(s.w,s.r)))>b+0.01}).map(i=>i.ex);
@@ -451,10 +458,10 @@ function finish(){
   touch(w.id);touch('active');
   const after=levelOf(totalXp());
   render();scrollTo(0,0);
-  sheet(`<h3 style="font-size:28px;font-family:'Inter Tight'">Workout done</h3><div class="dstats">
+  sheet(`<h3 style="font-size:28px;font-family:var(--fd)">Workout done</h3><div class="dstats">
   <div><b>${dur(w.end-w.start)}</b><span>time</span></div><div><b>${fmtN(toDisp(w.volume))}</b><span>${unit()} lifted</span></div><div><b>+${xp}</b><span>XP</span></div></div>
   ${after>before?`<p style="font-size:18px;font-weight:700">Level up! You reached level ${after}: ${rankOf(after)}.</p>`:''}
-  ${prs.length?`<p><span class="tag">New records</span><br> ${prs.map(esc).join(', ')}</p>`:''}
+  ${prs.length?`<p><span class="tag new">New records</span><br> ${prs.map(esc).join(', ')}</p>`:''}
   ${lastFin?`<p class="mute">You changed the exercises or sets compared to your ${esc(lastFin.name)} routine.</p><button class="wide" data-act="updRoutine">Update ${esc(lastFin.name)} routine to match</button>`:''}
   <button class="dark wide" data-act="closeSheet" style="margin-top:10px">Done</button>`)}
 let lastFin=null;
@@ -476,11 +483,11 @@ function plateOut(){const u=unit(),t=parseFloat(($('#plW').value||'').replace(',
 function plateSheet(w){const u=unit();return `<div class="row"><h3 class="sp">Plate calculator</h3><button class="ghost" data-act="closeSheet">Close</button></div>
   <label for="plW">Total weight (${u})</label><input id="plW" inputmode="decimal" value="${esc(w)}">
   <label for="plBar">Bar</label><select id="plBar">${PL[u].bars.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
-  <p id="plOut" style="font:700 20px 'Inter Tight',sans-serif;margin:16px 0 4px"></p><p class="mute">For plate-loaded machines, pick "No bar" and use the weight you load.</p>`}
+  <p id="plOut" style="font:700 20px var(--fd);margin:16px 0 4px"></p><p class="mute">For plate-loaded machines, pick "No bar" and use the weight you load.</p>`}
 
 /* ---------- rest timer ---------- */
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
-function startRest(ex){const x=S.settings.restEx[ex],r=x==null?S.settings.rest:x;if(!r)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}restTotal=r;restEnd=Date.now()+r*1000;beeped=false;tick()}
+function startRest(ex){const x=S.settings.restEx[ex],r=x==null?S.settings.rest:x;if(!r)return;try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}restTotal=r;restEnd=Date.now()+r*1000;beeped=false;tick()}
 function tick(){
   const box=$('#restbox');
   if(!restEnd){if(box.innerHTML)box.innerHTML='';return}
@@ -491,18 +498,21 @@ function tick(){
   if(!box.firstChild)box.innerHTML=`<div class="rest" role="timer"><span style="font-size:13px">Rest</span><b id="rt"></b><button data-act="rest-15">−15</button><button data-act="rest+15">+15</button><button data-act="restSkip">Skip</button></div>`;
   $('#rt').textContent=t;
 }
+(window.requestIdleCallback||setTimeout)(()=>{try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}},{timeout:3000});
+addEventListener('pointerdown',()=>{try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}},{capture:true,passive:true});
 setInterval(()=>{tick();const e=$('#elapsed');if(e&&S.active)e.textContent=dur(Date.now()-S.active.start)},500);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const nb=e.target.closest('nav button');if(nb){tab=nb.dataset.tab;render();scrollTo(0,0);return}
+  const nb=e.target.closest('nav button');if(nb){tab=nb.dataset.tab;histN=30;render();scrollTo(0,0);return}
   const b=e.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act,A=S.active,ei=+b.dataset.e,si=+b.dataset.s;
   if(act==='closeSheet'){if(e.target===b||b.tagName==='BUTTON')close();return}
   switch(act){
   case 'startEmpty':startWorkout('Workout',[]);break;
   case 'startRoutine':{const r=S.routines[b.dataset.id];if(!r)return;if(S.active){tab='today';render();return}startWorkout(r.name,r.items,r.id);break}
-  case 'starter':for(const r of STARTER){const ex=Object.values(S.routines).find(o=>o.name.toLowerCase()===r.name.toLowerCase()),id=ex?ex.id:uidGen('r_');S.routines[id]={id,kind:'routine',name:r.name,items:r.items.map(([ex,sets,reps])=>({ex,sets,reps}))};touch(id)}render();break;
+  case 'starter':for(const r of STARTER){const ex=Object.values(S.routines).find(o=>o.name.toLowerCase()===r.name.toLowerCase()),id=ex?ex.id:uidGen('r_');S.routines[id]={id,kind:'routine',o:STARTER.indexOf(r),name:r.name,items:r.items.map(([ex,sets,reps])=>({ex,sets,reps}))};touch(id)}render();break;
+  case 'more':histN+=50;render();break;
   case 'pickEx':openPicker(b.dataset.for);break;
   case 'pickG':pickG=b.dataset.g;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));$('#exlist').innerHTML=pickList($('#exq').value);$('#exlist').scrollIntoView&&$('.sheet>div').scrollTo(0,0);break;
   case 'pick':case 'customEx':{
@@ -522,7 +532,7 @@ document.addEventListener('click',e=>{
   case 'addSet':{const it=A.items[ei],l=it.sets[it.sets.length-1];it.sets.push({w:l?l.w:'',r:l?l.r:'',done:false,tr:l?l.tr:''});saveActive(0);render();break}
   case 'rmSet':A.items[ei].sets.pop();saveActive(0);render();break;
   case 'done':{const s=A.items[ei].sets[si];
-    if(!s.done){const wi=$(`#w${ei}_${si}`),ri=$(`#r${ei}_${si}`);if(s.w==='')s.w=wi.placeholder;if(s.r==='')s.r=ri.placeholder;if(!(parseInt(s.r)>0)){ri.focus();return}s.done=true;popId=`c${ei}_${si}`;startRest(A.items[ei].ex)}else s.done=false;
+    if(!s.done){const wi=$(`#w${ei}_${si}`),ri=$(`#r${ei}_${si}`);if(s.w==='')s.w=wi.placeholder;if(s.r==='')s.r=ri.placeholder;if(!(parseInt(s.r)>0)){ri.focus();return}s.done=true;s.at=Date.now();popId=`c${ei}_${si}`;startRest(A.items[ei].ex)}else s.done=false;
     saveActive(0);render();break}
   case 'finish':finish();break;
   case 'discard':confirmSheet('Discard this workout? Nothing from it will be saved.','Discard','doDiscard');break;
@@ -530,7 +540,7 @@ document.addEventListener('click',e=>{
   case 'rest-15':restEnd-=15000;tick();break;
   case 'rest+15':restEnd=Math.max(restEnd,Date.now())+15000;beeped=false;tick();break;
   case 'restSkip':restEnd=0;tick();break;
-  case 'newRoutine':editR={id:uidGen('r_'),kind:'routine',name:'',items:[]};sheet(routineSheet());break;
+  case 'newRoutine':editR={id:uidGen('r_'),kind:'routine',o:Object.keys(S.routines).length+10,name:'',items:[]};sheet(routineSheet());break;
   case 'editRoutine':editR=JSON.parse(JSON.stringify(S.routines[b.dataset.id]));sheet(routineSheet());break;
   case 'rRm':editR.items.splice(+b.dataset.i,1);sheet(routineSheet());break;
   case 'rSave':if(!editR.name.trim()){$('#rname').focus();return}S.routines[editR.id]=editR;touch(editR.id);close();render();break;
@@ -563,6 +573,7 @@ document.addEventListener('change',e=>{
   if(t.id==='plBar'){plateOut();return}
   if(t.dataset.set){const k=t.dataset.set;S.settings[k]=k==='unit'?t.value:parseInt(t.value);touch('settings');render()}
 });
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&(t.dataset.f==='w'||t.dataset.f==='r'||t.dataset.rf==='sets'||t.dataset.rf==='reps'))setTimeout(()=>{try{t.select()}catch(x){}},0)});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()},50));
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('pagehide',saveLocal);
